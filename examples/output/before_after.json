@@ -1,0 +1,15 @@
+{
+ "pairs": 300,
+ "pairs_with_real_error": 176,
+ "before_plain_diff": {
+  "recall": 1.0,
+  "false_flag_pairs": 118,
+  "flags_per_100_pairs": 322.3
+ },
+ "after_arabdiff": {
+  "recall": 1.0,
+  "false_flag_pairs": 0,
+  "real_flags_per_100_pairs": 58.7,
+  "cosmetic_rows": 853
+ }
+}
