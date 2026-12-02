@@ -346,6 +346,76 @@ class TestReaderEdges(unittest.TestCase):
         self.assertEqual(rows[0]["\x00row"], 2)
 
 
+class TestOutputIsInput(unittest.TestCase):
+    def test_summary_md_as_input_a_refused_untouched(self):
+        d = T()
+        out = os.path.join(d, "out"); os.makedirs(out)
+        a = write(os.path.join(out, "summary.md"), "السعر 100\n")
+        b = write(os.path.join(d, "b.txt"), "السعر 200\n")
+        self.assertEqual(run_cli(["--a", a, "--b", b, "--out", out]), 2)
+        self.assertEqual(rd(a), "السعر 100\n")
+        self.assertFalse(os.path.exists(os.path.join(out, "report.csv")))
+
+    def test_report_csv_as_input_csv_refused_untouched(self):
+        d = T()
+        out = os.path.join(d, "o6"); os.makedirs(out)
+        p = write(os.path.join(out, "report.csv"), "id,original,copy\nr1,السعر 100,السعر 200\n")
+        self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out]), 2)
+        self.assertIn("السعر 100", rd(p))
+
+    def test_dir_mode_and_relative_path_alias_refused(self):
+        d = T()
+        da = os.path.join(d, "a"); os.makedirs(da)
+        write(os.path.join(da, "report.html"), "السعر 100")
+        db = os.path.join(d, "b"); os.makedirs(db)
+        write(os.path.join(db, "report.html"), "السعر 200")
+        self.assertEqual(run_cli(["--a-dir", da, "--b-dir", db, "--out", da + "/../a"]), 2)
+        self.assertEqual(rd(os.path.join(da, "report.html")), "السعر 100")
+
+
+class TestOutputGuards(unittest.TestCase):
+    def _pair(self, d):
+        a = write(os.path.join(d, "a.txt"), "السعر 100\n")
+        b = write(os.path.join(d, "b.txt"), "السعر 200\n")
+        return a, b
+
+    def test_symlink_output_refused_and_target_untouched(self):
+        d = T(); a, b = self._pair(d)
+        out = os.path.join(d, "out"); os.makedirs(out)
+        victim = write(os.path.join(d, "victim.txt"), "keep")
+        os.symlink(victim, os.path.join(out, "report.csv"))
+        self.assertEqual(run_cli(["--a", a, "--b", b, "--out", out]), 2)
+        self.assertEqual(rd(victim), "keep")
+
+    def test_hardlink_output_refused(self):
+        d = T(); a, b = self._pair(d)
+        out = os.path.join(d, "out"); os.makedirs(out)
+        victim = write(os.path.join(d, "victim.txt"), "keep")
+        os.link(victim, os.path.join(out, "summary.md"))
+        self.assertEqual(run_cli(["--a", a, "--b", b, "--out", out]), 2)
+        self.assertEqual(rd(victim), "keep")
+
+    def test_nul_byte_in_csv_is_clean_refusal_not_traceback(self):
+        d = T()
+        p = write(os.path.join(d, "pairs.csv"), "id,original,copy\nr1,abc\x00 100,abc 200\n")
+        out = os.path.join(d, "out")
+        self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out]), 2)
+
+    def test_corrupt_deflate_xlsx_is_clean_error(self):
+        d = T()
+        p = os.path.join(d, "bad.xlsx")
+        make_xlsx(p, [["original", "copy"], ["x " * 400, "y " * 400]])
+        raw = bytearray(open(p, "rb").read())
+        with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("xl/worksheets/sheet1.xml", "<worksheet xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><sheetData>" + "<row r='1'><c r='A1' t='inlineStr'><is><t>hello world</t></is></c></row>" * 50 + "</sheetData></worksheet>")
+        raw = bytearray(open(p, "rb").read())
+        for i in range(60, 120):
+            raw[i] ^= 0xFF
+        open(p, "wb").write(bytes(raw))
+        out = os.path.join(d, "out")
+        self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out]), 2)
+
+
 class TestTiming(unittest.TestCase):
     def test_large_repetitive_texts(self):
         a = " ".join(["الكلمة"] * 20000) + " 100"
@@ -398,7 +468,7 @@ class TestTiming(unittest.TestCase):
         a, b = self._slow_pair()
         t0 = time.monotonic()
         with self.assertRaises(arabdiff.TooComplex):
-            arabdiff.compare(a, b, deadline=1)
+            arabdiff.compare(a, b, deadline=0.01)
         self.assertLess(time.monotonic() - t0, 20)
 
     def test_skipped_pair_in_all_outputs(self):
@@ -413,7 +483,7 @@ class TestTiming(unittest.TestCase):
         write(os.path.join(db, "ok.txt"), "السعر 100")
         out = os.path.join(d, "out")
         old = arabdiff.PAIR_DEADLINE_S
-        arabdiff.PAIR_DEADLINE_S = 1
+        arabdiff.PAIR_DEADLINE_S = 0.01   # far below worker start-up, so the skip never depends on CPU speed
         try:
             self.assertEqual(run_cli(["--a-dir", da, "--b-dir", db, "--out", out]), 0)
             out2 = os.path.join(d, "out2")
@@ -504,7 +574,7 @@ class TestTiming(unittest.TestCase):
             write(os.path.join(da, f"slow{i}.txt"), slow_a)
             write(os.path.join(db, f"slow{i}.txt"), slow_b)
         old = arabdiff.PAIR_DEADLINE_S
-        arabdiff.PAIR_DEADLINE_S = 1
+        arabdiff.PAIR_DEADLINE_S = 0.01   # far below worker start-up, so the skip never depends on CPU speed
         before = rss_mb()
         t0 = time.monotonic()
         try:
