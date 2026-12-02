@@ -11,6 +11,7 @@
 | real | word_order | same words, different order (moves up to 6 words) |
 | real | changed_words | a block of words replaced by a different block |
 | real | punctuation | a punctuation mark added, removed or replaced |
+| review | ambiguous_letters | same text after normalising, but ي/ى or ه/ة can change the word: look at it |
 | cosmetic | diacritics, tatweel, persian_letters, letter_forms, latin_case, digit_script, number_grouping, punctuation_style | same text after normalising |
 
 ## report.csv columns

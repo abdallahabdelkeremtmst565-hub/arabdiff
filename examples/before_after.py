@@ -46,7 +46,8 @@ def main():
         diffs, _, _ = arabdiff.compare(ta, tb)
         real = sum(1 for d in diffs if d["severity"] == "real")
         rows.append({"pair": name, "has_real": bool(t["real"]), "naive": naive_flags(ta, tb),
-                     "ad_real": real, "ad_cosmetic": len(diffs) - real})
+                     "ad_real": real, "ad_review": sum(1 for d in diffs if d["severity"] == "review"),
+                     "ad_cosmetic": sum(1 for d in diffs if d["severity"] == "cosmetic")})
 
     real_pairs = [r for r in rows if r["has_real"]]
     clean_pairs = [r for r in rows if not r["has_real"]]
@@ -68,7 +69,8 @@ def main():
                               "flags_per_100_pairs": round(n_per100, 1)},
         "after_arabdiff": {"recall": round(a_recall, 4), "false_flag_pairs": a_false,
                            "real_flags_per_100_pairs": round(a_per100, 1),
-                           "cosmetic_rows": sum(r["ad_cosmetic"] for r in rows)},
+                           "cosmetic_rows": sum(r["ad_cosmetic"] for r in rows),
+                           "review_rows": sum(r["ad_review"] for r in rows)},
     }
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "before_after.json"), "w", encoding="utf-8") as f:
@@ -87,7 +89,7 @@ def main():
         f"| rows a reviewer reads, per 100 pairs | {n_per100:.0f} | {a_per100:.0f} |",
         "",
         "A plain diff cannot tell a fixed hamza from a changed price, so it flags both. ",
-        f"arabdiff filed {sum(r['ad_cosmetic'] for r in rows)} cosmetic variants separately, "
+        f"arabdiff filed {sum(r['ad_cosmetic'] for r in rows)} cosmetic variants separately and {sum(r['ad_review'] for r in rows)} letter variants (ي/ى, ه/ة) for review, "
         "where a reviewer can ignore them or check them last.",
         "",
         "Method: examples/before_after.py. Data: invented, examples/make_sample.py (seed 20261202).",

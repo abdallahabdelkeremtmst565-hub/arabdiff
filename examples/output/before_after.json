@@ -10,6 +10,7 @@
   "recall": 1.0,
   "false_flag_pairs": 0,
   "real_flags_per_100_pairs": 58.7,
-  "cosmetic_rows": 853
+  "cosmetic_rows": 808,
+  "review_rows": 45
  }
 }

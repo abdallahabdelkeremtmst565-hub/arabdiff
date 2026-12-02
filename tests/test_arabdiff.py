@@ -69,7 +69,7 @@ class TestCosmeticKinds(unittest.TestCase):
         self.assertIn("tatweel", kinds(self.one("المشروع", "المــشروع")))
 
     def test_letter_forms(self):
-        self.assertIn("letter_forms", kinds(self.one("إن النتيجة", "ان النتيجه")))
+        self.assertIn("letter_forms", kinds(self.one("إن النتيجة", "ان النتيجة")))
 
     def test_persian_letters(self):
         self.assertIn("persian_letters", kinds(self.one("کتاب", "كتاب")))
@@ -416,6 +416,126 @@ class TestOutputGuards(unittest.TestCase):
         self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out]), 2)
 
 
+class TestRound4(unittest.TestCase):
+    def test_ya_vs_alef_maksura_goes_to_review_not_cosmetic(self):
+        diffs, _, _ = arabdiff.compare("سافر على", "سافر علي")
+        self.assertEqual([(d["kind"], d["severity"]) for d in diffs], [("ambiguous_letters", "review")])
+        diffs, _, _ = arabdiff.compare("المدرسة", "المدرسه")
+        self.assertEqual(diffs[0]["severity"], "review")
+
+    def test_hamza_only_stays_cosmetic_and_strict_promotes_review(self):
+        diffs, _, _ = arabdiff.compare("إن", "ان")
+        self.assertEqual(diffs[0]["severity"], "cosmetic")
+        diffs, _, _ = arabdiff.compare("على", "علي", strict=("ambiguous_letters",))
+        self.assertEqual(diffs[0]["severity"], "real")
+
+    def test_review_counted_in_summary_and_fail_on_real(self):
+        d = T()
+        a = write(os.path.join(d, "a.txt"), "سافر على\n"); b = write(os.path.join(d, "b.txt"), "سافر علي\n")
+        out = os.path.join(d, "o")
+        self.assertEqual(run_cli(["--a", a, "--b", b, "--out", out, "--fail-on-real"]), 1)
+        self.assertIn("To review", rd(os.path.join(out, "summary.md")))
+
+    def _book(self, d, first_rid_target, with_formula=False):
+        ns = "xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main' xmlns:r='http://schemas.openxmlformats.org/officeDocument/2006/relationships'"
+        def sh(a, b):
+            return (f"<worksheet {ns}><sheetData><row r='1'><c r='A1' t='inlineStr'><is><t>original</t></is></c><c r='B1' t='inlineStr'><is><t>copy</t></is></c></row>"
+                    f"<row r='2'><c r='A2' t='inlineStr'><is><t>{a}</t></is></c>" + ("<c r='B2'><f>1+1</f></c>" if with_formula else f"<c r='B2' t='inlineStr'><is><t>{b}</t></is></c>") + "</row></sheetData></worksheet>")
+        p = os.path.join(d, "w.xlsx")
+        with zipfile.ZipFile(p, "w") as z:
+            z.writestr("xl/workbook.xml", f"<workbook {ns}><sheets><sheet name='First' sheetId='1' r:id='rId5'/></sheets></workbook>")
+            z.writestr("xl/_rels/workbook.xml.rels", "<Relationships xmlns='http://schemas.openxmlformats.org/package/2006/relationships'><Relationship Id='rId5' Target='%s'/></Relationships>" % first_rid_target)
+            z.writestr("xl/worksheets/sheet1.xml", sh("wrong tab text", "wrong tab text"))
+            z.writestr("xl/worksheets/sheet2.xml", sh("السعر 100", "السعر 200"))
+        return p
+
+    def test_first_tab_follows_workbook_order(self):
+        d = T(); p = self._book(d, "worksheets/sheet2.xml")
+        out = os.path.join(d, "o")
+        self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out]), 0)
+        rows = list(csv.DictReader(open(os.path.join(out, "report.csv"), encoding="utf-8-sig")))
+        self.assertEqual([r["kind"] for r in rows], ["number"])
+
+    def test_dangling_first_tab_is_refused(self):
+        d = T(); p = self._book(d, "worksheets/sheet9.xml")
+        self.assertEqual(run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", os.path.join(d, "o")]), 2)
+
+    def test_uncached_formula_warns(self):
+        d = T(); p = self._book(d, "worksheets/sheet2.xml", with_formula=True)
+        out = os.path.join(d, "o")
+        run_cli(["--csv", p, "--a-col", "original", "--b-col", "copy", "--out", out])
+        self.assertIn("no saved result", rd(os.path.join(out, "summary.md")))
+
+    def test_no_worker_processes_falls_back_in_process(self):
+        keep = arabdiff._WORKERS
+        arabdiff._WORKERS = False
+        try:
+            diffs, _, _ = arabdiff.compare("السعر 100", "السعر 200")
+            self.assertEqual([d["kind"] for d in diffs], ["number"])
+        finally:
+            arabdiff._WORKERS = keep
+
+    def test_semaphore_permission_error_is_detected(self):
+        keep, orig = arabdiff._WORKERS, arabdiff.multiprocessing.Queue
+        def boom(*a, **k):
+            raise PermissionError("no semaphores")
+        arabdiff._WORKERS = None
+        arabdiff.multiprocessing.Queue = boom
+        try:
+            self.assertFalse(arabdiff.workers_available())
+        finally:
+            arabdiff.multiprocessing.Queue = orig
+            arabdiff._WORKERS = keep
+
+
+class TestFallbackLimits(unittest.TestCase):
+    def _slow_pair(self, connectors):
+        a = []
+        for i in range(connectors):
+            a.append("c%d" % i)
+            a.extend("n%d_%d" % (i, k) for k in range(11))
+        b = ["c%d" % i for i in range(connectors)] * arabdiff.JUNK_AFTER
+        return " ".join(a), " ".join(b)
+
+    @unittest.skipUnless(hasattr(__import__("signal"), "setitimer"), "needs SIGALRM")
+    def test_fallback_has_a_time_limit(self):
+        a, b = self._slow_pair(3000)   # cyber's shape: 13 s without a limit
+        keep = arabdiff._WORKERS
+        arabdiff._WORKERS = False
+        try:
+            t0 = time.monotonic()
+            with self.assertRaises(arabdiff.TooComplex):
+                arabdiff.compare(a, b, deadline=1)
+            self.assertLess(time.monotonic() - t0, 6)
+        finally:
+            arabdiff._WORKERS = keep
+
+    def test_fallback_without_timer_refuses_by_size(self):
+        a, b = self._slow_pair(3000)
+        keep, keep_alarm, keep_cap = arabdiff._WORKERS, arabdiff._alarm_ok, arabdiff.FALLBACK_PRODUCT_CAP
+        arabdiff._WORKERS = False
+        arabdiff._alarm_ok = lambda: False
+        try:
+            with self.assertRaises(arabdiff.TooComplex):
+                arabdiff.compare(a, b)
+            # a normal pair is still compared
+            diffs, _, _ = arabdiff.compare("السعر 100", "السعر 200")
+            self.assertEqual([d["kind"] for d in diffs], ["number"])
+        finally:
+            arabdiff._WORKERS, arabdiff._alarm_ok, arabdiff.FALLBACK_PRODUCT_CAP = keep, keep_alarm, keep_cap
+
+    def test_alarm_is_cleared_after_a_normal_fallback_compare(self):
+        import signal
+        keep = arabdiff._WORKERS
+        arabdiff._WORKERS = False
+        try:
+            arabdiff.compare("السعر 100", "السعر 200")
+            if hasattr(signal, "getitimer"):
+                self.assertEqual(signal.getitimer(signal.ITIMER_REAL)[0], 0.0)
+        finally:
+            arabdiff._WORKERS = keep
+
+
 class TestTiming(unittest.TestCase):
     def test_large_repetitive_texts(self):
         a = " ".join(["الكلمة"] * 20000) + " 100"
@@ -464,6 +584,7 @@ class TestTiming(unittest.TestCase):
         b = ["c%d" % i for i in range(connectors)] * arabdiff.JUNK_AFTER
         return " ".join(a), " ".join(b)
 
+    @unittest.skipUnless(arabdiff.workers_available(), "needs worker processes (POSIX semaphores)")
     def test_deadline_skips_slow_pair(self):
         a, b = self._slow_pair()
         t0 = time.monotonic()
@@ -471,6 +592,7 @@ class TestTiming(unittest.TestCase):
             arabdiff.compare(a, b, deadline=0.01)
         self.assertLess(time.monotonic() - t0, 20)
 
+    @unittest.skipUnless(arabdiff.workers_available(), "needs worker processes (POSIX semaphores)")
     def test_skipped_pair_in_all_outputs(self):
         d = T()
         da, db = os.path.join(d, "a"), os.path.join(d, "b")
@@ -553,6 +675,7 @@ class TestTiming(unittest.TestCase):
         self.assertIn("Stopped early", summary)
         self.assertIn("Skipped as too complex to compare safely (3)", summary)
 
+    @unittest.skipUnless(arabdiff.workers_available(), "needs worker processes (POSIX semaphores)")
     def test_many_crafted_pairs_stay_bounded(self):
         import multiprocessing
 

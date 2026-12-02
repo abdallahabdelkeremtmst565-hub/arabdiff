@@ -11,13 +11,16 @@ extra word, word order, punctuation) or cosmetic (diacritics, tatweel, hamza/ale
 number grouping, punctuation style, Latin case). Writes report.csv, report.html and summary.md. It never changes
 your files.
 """
-import argparse, bisect, contextlib, csv, html, io, multiprocessing, os, queue, re, sys, time, zipfile, zlib
+import argparse, bisect, contextlib, csv, html, io, multiprocessing, os, posixpath, queue, re, signal, sys, threading, time, zipfile, zlib
 import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 
-__version__ = "0.1.7"
+__version__ = "0.1.9"
 AR = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
-NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+      "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+WARNINGS = []   # notes about the file just read (shown on screen and in summary.md)
+META_MAX_MB = 2  # workbook.xml and its relationships are tiny; anything bigger is refused, never read
 
 
 class UserError(Exception):
@@ -85,12 +88,64 @@ def _xml_stream(z, name, path):
     return _Capped(z.open(name), _limit(MAX_PART_MB), f"{path}:{name}")
 
 
+def _read_meta(z, name, path):
+    """Read a small workbook metadata part: declared size and real bytes capped, DOCTYPE/entity refused."""
+    cap = _limit(META_MAX_MB)
+    if z.getinfo(name).file_size > cap:
+        raise UserError(f"{clip(path)}: part {name} is larger than {META_MAX_MB} MB after unzipping, refusing to read it")
+    buf, total = [], 0
+    with z.open(name) as f:
+        while True:
+            c = f.read(65536)
+            if not c:
+                break
+            total += len(c)
+            if total > cap:
+                raise UserError(f"{clip(path)}: part {name} is larger than {META_MAX_MB} MB after unzipping, refusing to read it")
+            buf.append(c)
+    data = b"".join(buf)
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
+        raise UserError(f"{clip(path)}: part {name} contains a DOCTYPE/entity declaration, refusing to read it")
+    return data
+
+
+def _first_sheet(z, names, path):
+    """The workbook's first tab, found through workbook.xml and its relationships. If that cannot be resolved
+    the file is refused: guessing by file name can read the wrong tab and compare the wrong text."""
+    sheets = [n for n in names if re.match(r"xl/worksheets/sheet\d+\.xml$", n)]
+    if not sheets:
+        raise UserError(f"{clip(path)}: no worksheet found")
+    if "xl/workbook.xml" not in names:
+        if len(sheets) == 1:
+            return sheets[0]
+        raise UserError(f"{clip(path)}: the workbook has no tab list and several sheets, so the first tab cannot be told. Save it again as .xlsx or CSV")
+    why = "tab list not found"
+    try:
+        wb = ET.fromstring(_read_meta(z, "xl/workbook.xml", path))
+        first = wb.find("m:sheets/m:sheet", NS)
+        rid = first.get("{%s}id" % NS["r"]) if first is not None else None
+        if rid:
+            rels = ET.fromstring(_read_meta(z, "xl/_rels/workbook.xml.rels", path))
+            for rel in rels:
+                if rel.get("Id") == rid:
+                    t = posixpath.normpath((rel.get("Target") or "").lstrip("/"))
+                    if not t.startswith("xl/"):
+                        t = posixpath.normpath("xl/" + t)
+                    if t in names:
+                        return t
+            why = "the first tab points to a sheet that is not in the file"
+    except (ET.ParseError, OSError, KeyError, zipfile.BadZipFile, zlib.error, AttributeError) as e:
+        why = f"workbook metadata unreadable ({type(e).__name__})"
+    raise UserError(f"{clip(path)}: cannot tell which sheet is the first tab ({why}). Save it again as .xlsx or CSV rather than risk reading the wrong sheet")
+
+
 def iter_xlsx(path):
     """Yield rows (lists of str) from the first sheet, with size caps and clean errors."""
     try:
         z = zipfile.ZipFile(path)
     except (zipfile.BadZipFile, OSError):
         raise UserError(f"{path}: not a valid .xlsx file")
+    nof = 0
     try:
         with z:
             names = z.namelist()
@@ -109,10 +164,8 @@ def iter_xlsx(path):
                             el.clear()
                             if len(ss) > MAX_SHARED_STRINGS:
                                 raise UserError(f"{path}: more than {MAX_SHARED_STRINGS} shared strings")
-            sheets = sorted(n for n in names if re.match(r"xl/worksheets/sheet\d+\.xml$", n))
-            if not sheets:
-                raise UserError(f"{path}: no worksheet found")
-            with contextlib.closing(_xml_stream(z, sheets[0], path)) as src:
+            first_sheet = _first_sheet(z, names, path)
+            with contextlib.closing(_xml_stream(z, first_sheet, path)) as src:
                 for ev, r in ET.iterparse(src, events=("end",)):
                     if r.tag != "{%s}row" % NS["m"]:
                         continue
@@ -127,6 +180,8 @@ def iter_xlsx(path):
                             val = "".join(x.text or "" for x in c.iter("{%s}t" % NS["m"]))
                         elif v is None:
                             val = ""
+                            if c.find("m:f", NS) is not None:
+                                nof += 1   # a formula the file never calculated: its value is unknown, not empty
                         elif t == "s":
                             idx = int(v.text)
                             if idx < 0 or idx >= len(ss):
@@ -141,6 +196,8 @@ def iter_xlsx(path):
                         pos = i + 1
                     r.clear()
                     yield row
+            if nof and (msg := f"{clip(path, 80)}: {nof} formula cell(s) have no saved result (the file was never calculated in Excel), so they are blank here and their value is unknown. Open the file in Excel, save it, and run again.") not in WARNINGS:
+                WARNINGS.append(msg)
     except UserError:
         raise
     except (ET.ParseError, ValueError, KeyError, IndexError, TypeError, AttributeError,
@@ -302,6 +359,7 @@ MAX_DIFFS_TOTAL = 200000  # rows in report.csv
 JUNK_AFTER = 8            # a token repeated more than this in the copy is background when matching
 PAIR_DEADLINE_S = 10      # wall-clock seconds to match one pair; over it the worker process is terminated
 RUN_DEADLINE_S = 7200     # wall-clock seconds for the whole run; later pairs are then skipped, not matched
+FALLBACK_PRODUCT_CAP = 100_000_000  # in-process fallback without a timer: words in A x words in B over this is skipped
 WORK_CAP = 300000         # pre-spawn estimate of matcher steps; over it the pair is skipped without spawning
 HTML_PER_PAIR = 200       # differences shown per pair in report.html
 _INVISIBLE = re.compile("[\u200b\u200e\u200f\u202a-\u202e\u180e\u2060-\u206f\u2800\ufeff\u00ad\ufe00-\ufe0f\U000e0000-\U000e007f]")  # not ZWNJ/ZWJ: they belong to words
@@ -309,6 +367,46 @@ _INVISIBLE = re.compile("[\u200b\u200e\u200f\u202a-\u202e\u180e\u2060-\u206f\u28
 
 class TooComplex(Exception):
     """One pair could not be matched inside its limits; it is skipped, not matched."""
+
+
+_WORKERS = None
+
+
+def workers_available():
+    """True when worker processes (and the semaphores they need) can be created here. Checked once."""
+    global _WORKERS
+    if _WORKERS is None:
+        try:
+            q = multiprocessing.Queue()
+            q.close()
+            q.join_thread()
+            _WORKERS = True
+        except (OSError, ImportError, NotImplementedError, PermissionError):
+            _WORKERS = False
+    return _WORKERS
+
+
+def _alarm_ok():
+    """A real time limit in this process needs SIGALRM timers on the main thread (Linux, macOS)."""
+    return hasattr(signal, "setitimer") and threading.current_thread() is threading.main_thread()
+
+
+def _compare_in_process(a_text, b_text, strict, deadline, n_a, n_b, same):
+    """Fallback when worker processes are not allowed. With SIGALRM the pair gets the same wall-clock limit as
+    a worker would; without it a size limit (words in A x words in B) refuses pairs that could run for long."""
+    if _alarm_ok():
+        def on_alarm(signum, frame):
+            raise TooComplex(f"matching took longer than {deadline} seconds; pair skipped")
+        old = signal.signal(signal.SIGALRM, on_alarm)
+        signal.setitimer(signal.ITIMER_REAL, deadline)
+        try:
+            return _compare(a_text, b_text, strict)
+        finally:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, old)
+    if not same and n_a * n_b > FALLBACK_PRODUCT_CAP:
+        raise TooComplex(f"too large to compare safely without worker processes ({n_a} x {n_b} words); pair skipped")
+    return _compare(a_text, b_text, strict)
 
 
 def _estimate(a_text, b_text):
@@ -362,6 +460,7 @@ _TOKEN = re.compile(r"\d+(?:[.,\u066b\u066c]\d+)*|[^\W\d_][\w" + _MARKS + r"]*|[
 _TASHKEEL = re.compile("[" + _MARKS + "]")
 _TATWEEL = "\u0640"
 _LETTERS = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ئ": "ي", "ؤ": "و", "ة": "ه"})
+_HAMZA_ONLY = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ئ": "ي", "ؤ": "و"})  # hamza seats: spelling variants
 _PERSIAN = str.maketrans({"ی": "ي", "ې": "ي", "ک": "ك", "ھ": "ه", "ہ": "ه", "ۀ": "ه"})
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬", "01234567890123456789.,")
 _PUNCT = str.maketrans({"،": ",", "؛": ";", "؟": "?", "«": '"', "»": '"', "“": '"', "”": '"', "„": '"', "‘": "'",
@@ -411,7 +510,10 @@ def cosmetic_kinds(a, b):
             a3, b3 = a2.translate(_PERSIAN), b2.translate(_PERSIAN)
             if a3 != b3:
                 if a3.translate(_LETTERS) == b3.translate(_LETTERS):
-                    out.append("letter_forms")  # hamza/alef, ya/alef maqsura, ta marbuta
+                    if a3.translate(_HAMZA_ONLY) == b3.translate(_HAMZA_ONLY):
+                        out.append("letter_forms")  # hamza and alef variants only
+                    else:
+                        out.append("ambiguous_letters")  # ya/alef maqsura or ta marbuta/ha: can change the word (على/علي)
                 elif a3.translate(_LETTERS).lower() == b3.translate(_LETTERS).lower():
                     out.append("latin_case")
             else:
@@ -441,7 +543,9 @@ class Doc:
 REAL = ("number", "word", "missing", "extra", "word_order", "changed_words", "punctuation")
 COSMETIC = ("diacritics", "tatweel", "persian_letters", "letter_forms", "latin_case", "digit_script", "number_grouping",
             "punctuation_style", "cosmetic")
-ORDER = {k: i for i, k in enumerate(REAL + COSMETIC)}
+REVIEW = ("ambiguous_letters",)   # same text after normalising, but the letters can change the meaning: look at it
+ORDER = {k: i for i, k in enumerate(REAL + REVIEW + COSMETIC)}
+SEV_ORDER = {"real": 0, "review": 1, "cosmetic": 2}
 
 
 def _join(toks):
@@ -461,6 +565,10 @@ def compare(a_text, b_text, strict=(), deadline=None):
         # Bypass the cap and let the per-pair deadline backstop it.
         if SequenceMatcher(None, norm_a, norm_b, autojunk=False).quick_ratio() < 0.95:
             raise TooComplex(f"too complex to compare safely (estimated {work} matcher steps over {WORK_CAP}); pair skipped")
+    if not workers_available():
+        # No worker processes here (for example a sandbox that forbids POSIX semaphores). Match in this
+        # process: the work estimate above still refuses pairs that are too heavy, but there is no time limit.
+        return _compare_in_process(a_text, b_text, strict, deadline, len(norm_a), len(norm_b), norm_a == norm_b)
     q = multiprocessing.Queue()
     proc = multiprocessing.Process(target=_match_worker, args=(q, a_text, b_text, strict), daemon=True)
     proc.start()
@@ -508,7 +616,7 @@ def _compare(a_text, b_text, strict=()):
         return _join(A.tokens[max(0, i - 4):i])
 
     def add(kind, i1, i2, j1, j2, severity=None):
-        sev = severity or ("real" if kind in REAL else "cosmetic")
+        sev = severity or ("real" if kind in REAL else "review" if kind in REVIEW else "cosmetic")
         diffs.append({"kind": kind, "severity": sev, "a_line": A.lines[i1] if i1 < len(A.lines) else (A.lines[-1] if A.lines else 1),
                       "b_line": B.lines[j1] if j1 < len(B.lines) else (B.lines[-1] if B.lines else 1),
                       "a_text": _join(A.tokens[i1:i2]), "b_text": _join(B.tokens[j1:j2]), "context": ctx(i1)})
@@ -565,9 +673,9 @@ def _compare(a_text, b_text, strict=()):
         else:
             add("changed_words", i1, i2, j1, j2)
     for d in diffs:
-        if d["severity"] == "cosmetic" and d["kind"] in strict:
+        if d["severity"] in ("cosmetic", "review") and d["kind"] in strict:
             d["severity"] = "real"
-    diffs.sort(key=lambda d: (d["severity"] != "real", ORDER.get(d["kind"], 99), d["a_line"], d["b_line"]))
+    diffs.sort(key=lambda d: (SEV_ORDER[d["severity"]], ORDER.get(d["kind"], 99), d["a_line"], d["b_line"]))
     return diffs, A.invisible, B.invisible
 
 
@@ -637,13 +745,14 @@ def check_outputs(a, outputs):
 
 
 def do_compare(a):
+    del WARNINGS[:]
     pairs, unpaired = pairs_from_args(a)
     if not pairs:
         raise UserError("no pairs to compare")
     strict = tuple(x for x in (a.strict or "").split(",") if x)
     for k in strict:
-        if k not in COSMETIC:
-            raise UserError(f'--strict: unknown kind "{clip(k, 40)}". Cosmetic kinds: {", ".join(COSMETIC)}')
+        if k not in COSMETIC + REVIEW:
+            raise UserError(f'--strict: unknown kind "{clip(k, 40)}". Kinds: {", ".join(REVIEW + COSMETIC)}')
     check_outputs(a, [os.path.join(a.out, n) for n in ("report.csv", "summary.md", "report.html")])
     os.makedirs(a.out, exist_ok=True)
     results, rows_out, truncated, skipped, stopped = [], [], False, [], False
@@ -659,7 +768,8 @@ def do_compare(a):
             skipped.append(name)
             continue
         real = sum(1 for d in diffs if d["severity"] == "real")
-        results.append({"pair": name, "real": real, "cosmetic": len(diffs) - real, "diffs": diffs, "invisible": ia + ib})
+        rev = sum(1 for d in diffs if d["severity"] == "review")
+        results.append({"pair": name, "real": real, "review": rev, "cosmetic": len(diffs) - real - rev, "diffs": diffs, "invisible": ia + ib})
         for d in diffs:
             if len(rows_out) >= MAX_DIFFS_TOTAL:
                 truncated = True
@@ -667,11 +777,12 @@ def do_compare(a):
             rows_out.append({"pair": name, **d})
     cols = ["pair", "severity", "kind", "a_line", "b_line", "a_text", "b_text", "context"]
     write_csv(os.path.join(a.out, "report.csv"), cols, [{k: clip(r[k], 500) if isinstance(r[k], str) else r[k] for k in cols} for r in rows_out])
-    results.sort(key=lambda r: (-r["real"], -r["cosmetic"], r["pair"]))
+    results.sort(key=lambda r: (-r["real"], -r["review"], -r["cosmetic"], r["pair"]))
     tot_real, tot_cos = sum(r["real"] for r in results), sum(r["cosmetic"] for r in results)
+    tot_rev = sum(r["review"] for r in results)
     lines = ["# Comparison summary", "",
              f"Pairs compared: {len(results)}. Pairs with real differences: {sum(1 for r in results if r['real'])}. "
-             f"Real differences: {tot_real}. Cosmetic differences: {tot_cos}.", ""]
+             f"Real differences: {tot_real}. To review (letters that can change a word, such as ي/ى or ه/ة): {tot_rev}. Cosmetic differences: {tot_cos}.", ""]
     if strict:
         lines += [f"Treated as real because of --strict: {', '.join(strict)}.", ""]
     kinds = {}
@@ -680,10 +791,10 @@ def do_compare(a):
             kinds[(d["severity"], d["kind"])] = kinds.get((d["severity"], d["kind"]), 0) + 1
     if kinds:
         lines += ["| severity | kind | count |", "|---|---|---|"]
-        lines += [f"| {s} | {k} | {n} |" for (s, k), n in sorted(kinds.items(), key=lambda x: (x[0][0] != "real", ORDER.get(x[0][1], 99)))]
+        lines += [f"| {s} | {k} | {n} |" for (s, k), n in sorted(kinds.items(), key=lambda x: (SEV_ORDER[x[0][0]], ORDER.get(x[0][1], 99)))]
         lines += [""]
-    lines += ["| pair | real | cosmetic |", "|---|---|---|"]
-    lines += [f"| {md(r['pair'])} | {r['real']} | {r['cosmetic']} |" for r in results[:200]]
+    lines += ["| pair | real | review | cosmetic |", "|---|---|---|---|"]
+    lines += [f"| {md(r['pair'])} | {r['real']} | {r['review']} | {r['cosmetic']} |" for r in results[:200]]
     if len(results) > 200:
         lines += ["", f"Showing the first 200 of {len(results)} pairs; report.csv has every difference."]
     if truncated:
@@ -697,16 +808,19 @@ def do_compare(a):
                       "the pairs above were not compared."]
     if unpaired:
         lines += ["", "Not compared (no partner file): " + ", ".join(md(clip(u, 80)) for u in unpaired[:50])]
+    for w in WARNINGS:
+        lines += ["", "Warning: " + w]
+        print("warning:", w, file=sys.stderr)
     inv = sum(r["invisible"] for r in results)
     if inv:
         lines += ["", f"{inv} invisible direction or zero-width characters were ignored in the texts."]
     lines += ["", "A = original, B = copy. Line numbers are the lines where the word starts. Your files are not changed.", ""]
     with _open_out(os.path.join(a.out, "summary.md")) as f:
         f.write("\n".join(lines))
-    write_html(os.path.join(a.out, "report.html"), results, tot_real, tot_cos, skipped)
+    write_html(os.path.join(a.out, "report.html"), results, tot_real, tot_cos, skipped, tot_rev)
     print(f"{len(results)} pairs compared ({len(skipped)} skipped as too complex): {tot_real} real differences, "
-          f"{tot_cos} cosmetic. Wrote {a.out}/report.csv, report.html, summary.md")
-    if a.fail_on_real and (tot_real or skipped):
+          f"{tot_rev} to review, {tot_cos} cosmetic. Wrote {a.out}/report.csv, report.html, summary.md")
+    if a.fail_on_real and (tot_real or tot_rev or skipped):
         return 1  # a skipped pair is unverified: never report success
     return 0
 
@@ -716,18 +830,18 @@ def md(s):
 
 
 _CSS = ("body{font:15px sans-serif;margin:2em;max-width:1100px}table{border-collapse:collapse;width:100%;margin-bottom:2em}"
-        "td,th{border:1px solid #ccc;padding:4px 8px;vertical-align:top}.real{background:#fde8e8}.cosmetic{color:#666}"
+        "td,th{border:1px solid #ccc;padding:4px 8px;vertical-align:top}.real{background:#fde8e8}.review{background:#fff3cd}.cosmetic{color:#666}"
         "td.t{direction:rtl;text-align:right;unicode-bidi:plaintext}h2{margin-top:1.5em}")
 
 
-def write_html(path, results, tot_real, tot_cos, skipped=()):
+def write_html(path, results, tot_real, tot_cos, skipped=(), tot_rev=0):
     e = html.escape
     parts = [f"<!doctype html><meta charset=utf-8><title>arabdiff report</title><style>{_CSS}</style>",
-             f"<h1>Comparison report</h1><p>{tot_real} real differences, {tot_cos} cosmetic. A = original, B = copy.</p>"]
+             f"<h1>Comparison report</h1><p>{tot_real} real differences, {tot_rev} to review, {tot_cos} cosmetic. A = original, B = copy.</p>"]
     for r in results:
         if not r["diffs"]:
             continue
-        parts.append(f"<h2>{e(r['pair'])}: {r['real']} real, {r['cosmetic']} cosmetic</h2><table><tr><th>Severity<th>Kind<th>A line"
+        parts.append(f"<h2>{e(r['pair'])}: {r['real']} real, {r['review']} to review, {r['cosmetic']} cosmetic</h2><table><tr><th>Severity<th>Kind<th>A line"
                      f"<th>B line<th>Original (A)<th>Copy (B)<th>Before it (A)</tr>")
         for d in r["diffs"][:HTML_PER_PAIR]:
             parts.append(f"<tr class='{d['severity']}'><td>{d['severity']}<td>{e(d['kind'])}<td>{d['a_line']}<td>{d['b_line']}"
@@ -760,7 +874,7 @@ def main(argv=None):
     c.add_argument("--b-col")
     c.add_argument("--id-col", help="column that names each row in the report")
     c.add_argument("--strict", metavar="KINDS", help="comma-separated cosmetic kinds to treat as real, e.g. letter_forms,diacritics")
-    c.add_argument("--fail-on-real", action="store_true", help="exit 1 when any real difference is found")
+    c.add_argument("--fail-on-real", action="store_true", help="exit 1 when any real difference, any item to review, or any skipped pair is found")
     c.add_argument("--raw", action="store_true", help="do not prefix formula-like cells with an apostrophe")
     a = p.parse_args(argv)
     global SAFE_CELLS

@@ -1,6 +1,6 @@
 ﻿pair,severity,kind,a_line,b_line,a_text,b_text,context
 doc000.txt,real,word,1,1,التقرير,أغلق,الطبيب أرسل
-doc000.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الطبيب أرسل التقرير في
+doc000.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الطبيب أرسل التقرير في
 doc000.txt,cosmetic,digit_script,1,1,66415,٦٦٤١٥,التقرير في الورشة اليوم
 doc000.txt,cosmetic,punctuation_style,1,1,",",،,في الورشة اليوم 66415
 doc001.txt,cosmetic,diacritics,1,1,فتح,فتحْ,الطبيب
@@ -43,8 +43,8 @@ doc010.txt,cosmetic,diacritics,1,1,بعد,بٍعُد,راجع التقرير ع�
 doc010.txt,cosmetic,diacritics,1,1,العصر,اْلَّعصّر,التقرير عند العميل بعد
 doc010.txt,cosmetic,digit_script,1,1,78939,٧٨٩٣٩,عند العميل بعد العصر
 doc010.txt,cosmetic,punctuation_style,1,1,?,؟,العميل بعد العصر 78939
+doc011.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الخباز وقع الملف في
 doc011.txt,cosmetic,diacritics,1,1,الظهر,الظهرْ,الملف في المستشفى قبل
-doc011.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الخباز وقع الملف في
 doc011.txt,cosmetic,number_grouping,1,1,47613,"47,613",في المستشفى قبل الظهر
 doc012.txt,real,word_order,1,1,الملف,الملف,الكاتب وقع
 doc012.txt,cosmetic,diacritics,1,1,الورشة,الَّورشة,الكاتب وقع الملف في
@@ -92,9 +92,9 @@ doc023.txt,cosmetic,letter_forms,1,1,أرسل,ارسل,الطبيب
 doc024.txt,cosmetic,tatweel,1,1,عند,عنـد,الكاتب وقع الحساب
 doc024.txt,cosmetic,letter_forms,1,1,الأسبوع,الاسبوع,وقع الحساب عند العميل
 doc024.txt,cosmetic,number_grouping,1,1,72429,"72,429",عند العميل الأسبوع الماضي
+doc025.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المهندس أرسل الكتاب في
 doc025.txt,cosmetic,diacritics,1,1,المهندس,اِلمهندّسً,
 doc025.txt,cosmetic,diacritics,1,1,أرسل,أرسّل,المهندس
-doc025.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المهندس أرسل الكتاب في
 doc025.txt,cosmetic,digit_script,1,1,36857,٣٦٨٥٧,الكتاب في المستشفى غدا
 doc025.txt,cosmetic,punctuation_style,1,1,?,؟,في المستشفى غدا 36857
 doc026.txt,real,word,1,1,صباحا,أغلق,فتح العقد في المدرسة
@@ -114,8 +114,8 @@ doc029.txt,real,extra,1,1,,جدا,أرسل الكتاب في المكتب
 doc029.txt,cosmetic,number_grouping,1,1,48571,"48,571",الكتاب في المكتب غدا
 doc029.txt,cosmetic,punctuation_style,1,1,?,؟,في المكتب غدا 48571
 doc030.txt,real,number,1,1,17104,"17,861",الخطاب في المستشفى اليوم
+doc030.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المدرس راجع الخطاب في
 doc030.txt,cosmetic,diacritics,1,1,المدرس,الِمدرس,
-doc030.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المدرس راجع الخطاب في
 doc031.txt,real,changed_words,1,1,في المخبز,الطلب,المحاسب قرأ الباب
 doc031.txt,cosmetic,diacritics,1,1,قرأ,قرأّ,المحاسب
 doc031.txt,cosmetic,letter_forms,1,1,الأسبوع,الاسبوع,قرأ الباب في المخبز
@@ -136,8 +136,8 @@ doc034.txt,cosmetic,punctuation_style,1,1,",",،,المستشفى قبل الظ�
 doc035.txt,real,word,1,1,الكتاب,كَّتب,الرسام فتح
 doc035.txt,cosmetic,digit_script,1,1,94837,٩٤٨٣٧,الكتاب في المكتب اليوم
 doc036.txt,real,missing,1,1,أرسل,,الكاتب
+doc036.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الكاتب أرسل الكتاب في
 doc036.txt,cosmetic,diacritics,1,1,الكتاب,الًكٌتِاب,الكاتب أرسل
-doc036.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الكاتب أرسل الكتاب في
 doc036.txt,cosmetic,digit_script,1,1,41146,٤١١٤٦,في الورشة قبل الظهر
 doc037.txt,real,word_order,1,1,الحساب,الحساب,المحاسب راجع
 doc037.txt,cosmetic,digit_script,1,1,12499,١٢٤٩٩,في المخبز قبل الظهر
@@ -158,12 +158,12 @@ doc041.txt,cosmetic,letter_forms,1,1,الأسبوع,الاسبوع,سلم الخ
 doc041.txt,cosmetic,digit_script,1,1,10061,١٠٠٦١,في الورشة الأسبوع الماضي
 doc042.txt,real,missing,1,1,فتح,,المدرس
 doc043.txt,real,extra,1,1,,فعلا,أغلق الطلب في المستشفى
+doc043.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الرسام أغلق الطلب في
 doc043.txt,cosmetic,diacritics,1,1,أغلق,أغلّق,الرسام
 doc043.txt,cosmetic,diacritics,1,1,الطلب,الطلبّ,الرسام أغلق
-doc043.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الرسام أغلق الطلب في
+doc044.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المهندس أغلق العقد في
 doc044.txt,cosmetic,tatweel,1,1,العقد,الـعقد,المهندس أغلق
 doc044.txt,cosmetic,tatweel,1,1,في,فيـ,أغلق العقد في المستشفى
-doc044.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المهندس أغلق العقد في
 doc044.txt,cosmetic,digit_script,1,1,19226,١٩٢٢٦,في المستشفى في الموعد
 doc044.txt,cosmetic,punctuation_style,1,1,?,؟,المستشفى في الموعد 19226
 doc045.txt,real,missing,1,1,قبل الظهر,,كتب الطلب في المدرسة
@@ -184,8 +184,8 @@ doc050.txt,real,number,1,1,52215,52815,في المكتب قبل الظهر
 doc050.txt,cosmetic,tatweel,1,1,قبل,قبـل,أغلق الخطاب في المكتب
 doc050.txt,cosmetic,letter_forms,1,1,أغلق,اغلق,الخباز
 doc050.txt,cosmetic,punctuation_style,1,1,",",،,المكتب قبل الظهر 52215
+doc051.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الرسام قرأ الملف في
 doc051.txt,cosmetic,letter_forms,1,1,قرأ,قرا,الرسام
-doc051.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الرسام قرأ الملف في
 doc052.txt,real,extra,1,1,,فعلا,الطبيب
 doc052.txt,cosmetic,diacritics,1,1,الطبيب,الطًبًيب,
 doc052.txt,cosmetic,diacritics,1,1,الأسبوع,الَّأسبوع,راجع العقد في المخبز
@@ -248,12 +248,12 @@ doc069.txt,cosmetic,diacritics,1,1,الخطاب,اٍلًخطٍاب,الكاتب 
 doc069.txt,cosmetic,diacritics,1,1,اليوم,الًيوم,أغلق الخطاب في الورشة
 doc069.txt,cosmetic,digit_script,1,1,42614,٤٢٦١٤,الخطاب في الورشة اليوم
 doc070.txt,real,word_order,1,1,العقد,العقد,المدرس كتب
+doc070.txt,review,ambiguous_letters,1,1,الورشة,الورشه,المدرس كتب العقد في
 doc070.txt,cosmetic,diacritics,1,1,المدرس,الَّمدرس,
 doc070.txt,cosmetic,diacritics,1,1,بعد,بعْد,كتب العقد في الورشة
-doc070.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,المدرس كتب العقد في
 doc070.txt,cosmetic,digit_script,1,1,88757,٨٨٧٥٧,في الورشة بعد العصر
 doc071.txt,real,number,1,1,59124,"59,724",في المستشفى قبل الظهر
-doc071.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الرسام وقع الكتاب في
+doc071.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الرسام وقع الكتاب في
 doc071.txt,cosmetic,punctuation_style,1,1,;,؛,المستشفى قبل الظهر 59124
 doc072.txt,real,extra,1,1,,جدا,الطبيب أغلق
 doc072.txt,cosmetic,tatweel,1,1,الطبيب,الـطبيب,
@@ -311,8 +311,8 @@ doc087.txt,cosmetic,tatweel,1,1,اليوم,الـيوم,أرسل الخطاب ف
 doc087.txt,cosmetic,digit_script,1,1,71103,٧١١٠٣,الخطاب في المستشفى اليوم
 doc087.txt,cosmetic,punctuation_style,1,1,?,؟,في المستشفى اليوم 71103
 doc088.txt,real,extra,1,1,,فعـلا,وقع التقرير في الورشة
+doc088.txt,review,ambiguous_letters,1,1,الورشة,الورشه,السائق وقع التقرير في
 doc088.txt,cosmetic,diacritics,1,1,صباحا,صباحٌاْ,وقع التقرير في الورشة
-doc088.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,السائق وقع التقرير في
 doc088.txt,cosmetic,number_grouping,1,1,49028,"49,028",التقرير في الورشة صباحا
 doc088.txt,cosmetic,punctuation_style,1,1,;,؛,في الورشة صباحا 49028
 doc089.txt,real,number,1,1,55069,٥٥٦١١,عند العميل بعد العصر
@@ -327,9 +327,9 @@ doc091.txt,cosmetic,diacritics,1,1,أرسل,أٌرٌسل,الكاتب
 doc091.txt,cosmetic,diacritics,1,1,التقرير,التٍقريرُ,الكاتب أرسل
 doc091.txt,cosmetic,number_grouping,1,1,51893,"51,893",في المستشفى في الموعد
 doc092.txt,real,word_order,1,1,الكتاب,الكتاب,المدرس كتب
+doc092.txt,review,ambiguous_letters,1,1,الورشة,الورشه,المدرس كتب الكتاب في
 doc092.txt,cosmetic,diacritics,1,1,المدرس,اًلَّمدرس,
 doc092.txt,cosmetic,diacritics,1,1,كتب,كٍتب,المدرس
-doc092.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,المدرس كتب الكتاب في
 doc092.txt,cosmetic,letter_forms,1,1,الأسبوع,الاسبوع,كتب الكتاب في الورشة
 doc092.txt,cosmetic,number_grouping,1,1,60458,"60,458",في الورشة الأسبوع الماضي
 doc092.txt,cosmetic,punctuation_style,1,1,;,؛,الورشة الأسبوع الماضي 60458
@@ -365,10 +365,10 @@ doc101.txt,real,changed_words,1,1,في المكتب,راجعَّ,المدرس ف
 doc102.txt,cosmetic,diacritics,1,1,سلم,سلمُ,الطبيب
 doc102.txt,cosmetic,diacritics,1,1,الحساب,الحسابٍ,الطبيب سلم
 doc102.txt,cosmetic,tatweel,1,1,الطبيب,الـطبيب,
+doc103.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,المهندس قرأ العقد في
 doc103.txt,cosmetic,diacritics,1,1,العقد,الُعَّقد,المهندس قرأ
 doc103.txt,cosmetic,diacritics,1,1,قبل,قبُل,قرأ العقد في المدرسة
 doc103.txt,cosmetic,diacritics,1,1,الظهر,الظٌهٌر,العقد في المدرسة قبل
-doc103.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,المهندس قرأ العقد في
 doc103.txt,cosmetic,digit_script,1,1,76816,٧٦٨١٦,في المدرسة قبل الظهر
 doc103.txt,cosmetic,punctuation_style,1,1,?,؟,المدرسة قبل الظهر 76816
 doc104.txt,cosmetic,tatweel,1,1,الطلب,الـطلب,المدرس أرسل
@@ -382,15 +382,15 @@ doc107.txt,cosmetic,diacritics,1,1,في,فًي,الرسام فتح التقري�
 doc107.txt,cosmetic,diacritics,1,1,الورشة,الوٌرْشة,الرسام فتح التقرير في
 doc107.txt,cosmetic,diacritics,1,1,العصر,اٍلُعْصرَّ,التقرير في الورشة بعد
 doc108.txt,cosmetic,diacritics,1,1,التقرير,التقرٍيّر,الكاتب أرسل
+doc109.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الخباز أغلق الطلب في
 doc109.txt,cosmetic,tatweel,1,1,الطلب,الـطلب,الخباز أغلق
 doc109.txt,cosmetic,letter_forms,1,1,أغلق,اغلق,الخباز
-doc109.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الخباز أغلق الطلب في
 doc109.txt,cosmetic,number_grouping,1,1,8160,"8,160",في المستشفى بعد العصر
 doc110.txt,real,number,1,1,55560,56318,في المكتب بعد العصر
 doc110.txt,cosmetic,diacritics,1,1,بعد,بعِد,فتح الملف في المكتب
 doc110.txt,cosmetic,diacritics,1,1,العصر,العّصرٍ,الملف في المكتب بعد
 doc111.txt,real,word,1,1,فتح,الملف,المهندس
-doc111.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المهندس فتح الباب في
+doc111.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المهندس فتح الباب في
 doc111.txt,cosmetic,punctuation_style,1,1,",",،,المستشفى بعد العصر 1336
 doc112.txt,cosmetic,diacritics,1,1,قرأ,قرأٌ,الكاتب
 doc112.txt,cosmetic,diacritics,1,1,عند,عّندً,الكاتب قرأ الخطاب
@@ -409,7 +409,7 @@ doc115.txt,cosmetic,tatweel,1,1,المحاسب,الـمحاسب,
 doc115.txt,cosmetic,digit_script,1,1,81766,٨١٧٦٦,الكتاب في الورشة صباحا
 doc115.txt,cosmetic,punctuation_style,1,1,?,؟,في الورشة صباحا 81766
 doc116.txt,real,word,1,1,قرأ,الكتاب,المدرس
-doc116.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,المدرس قرأ الكتاب في
+doc116.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,المدرس قرأ الكتاب في
 doc116.txt,cosmetic,digit_script,1,1,95199,٩٥١٩٩,الكتاب في المدرسة صباحا
 doc117.txt,real,word,1,1,غدا,قرا,فتح الكتاب في الورشة
 doc117.txt,cosmetic,digit_script,1,1,21339,٢١٣٣٩,الكتاب في الورشة غدا
@@ -447,15 +447,15 @@ doc126.txt,cosmetic,tatweel,1,1,قبل,قبـل,قرأ التقرير في ال�
 doc126.txt,cosmetic,letter_forms,1,1,قرأ,قرا,السائق
 doc126.txt,cosmetic,punctuation_style,1,1,",",،,المدرسة قبل الظهر 71369
 doc127.txt,real,missing,1,1,وقع,,المحاسب
-doc127.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,المحاسب وقع الطلب في
+doc127.txt,review,ambiguous_letters,1,1,الورشة,الورشه,المحاسب وقع الطلب في
 doc127.txt,cosmetic,digit_script,1,1,74187,٧٤١٨٧,الطلب في الورشة اليوم
 doc127.txt,cosmetic,punctuation_style,1,1,",",،,في الورشة اليوم 74187
+doc128.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الكاتب كتب الخطاب في
 doc128.txt,cosmetic,diacritics,1,1,الكاتب,الكاتبٌ,
-doc128.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الكاتب كتب الخطاب في
 doc128.txt,cosmetic,digit_script,1,1,67351,٦٧٣٥١,الخطاب في المدرسة غدا
 doc129.txt,real,word,1,1,وقع,الطبيب,المدرس
+doc129.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,المدرس وقع العقد في
 doc129.txt,cosmetic,tatweel,1,1,العقد,الـعقد,المدرس وقع
-doc129.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,المدرس وقع العقد في
 doc129.txt,cosmetic,number_grouping,1,1,90096,"90,096",العقد في المدرسة غدا
 doc130.txt,real,missing,1,1,الطلب,,المحاسب أغلق
 doc130.txt,cosmetic,diacritics,1,1,المستشفى,المستشٍفٌىٍ,المحاسب أغلق الطلب في
@@ -482,14 +482,14 @@ doc135.txt,cosmetic,tatweel,1,1,الكتاب,الـكتاب,الكاتب فتح
 doc135.txt,cosmetic,digit_script,1,1,38845,٣٨٨٤٥,في المخبز في الموعد
 doc135.txt,cosmetic,punctuation_style,1,1,;,؛,المخبز في الموعد 38845
 doc136.txt,real,missing,1,1,في الموعد,,كتب الطلب في المدرسة
+doc136.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الخباز كتب الطلب في
 doc136.txt,cosmetic,diacritics,1,1,الخباز,الخِباز,
-doc136.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الخباز كتب الطلب في
 doc136.txt,cosmetic,digit_script,1,1,90742,٩٠٧٤٢,في المدرسة في الموعد
 doc136.txt,cosmetic,punctuation_style,1,1,",",،,المدرسة في الموعد 90742
 doc137.txt,cosmetic,digit_script,1,1,63986,٦٣٩٨٦,في المخبز بعد العصر
 doc137.txt,cosmetic,punctuation_style,1,1,?,؟,المخبز بعد العصر 63986
 doc138.txt,real,word_order,1,1,العقد,العقد,الطبيب أرسل
-doc138.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الطبيب أرسل العقد في
+doc138.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الطبيب أرسل العقد في
 doc138.txt,cosmetic,number_grouping,1,1,10091,"10,091",في المدرسة قبل الظهر
 doc139.txt,cosmetic,number_grouping,1,1,22080,"22,080",الكتاب في المكتب اليوم
 doc140.txt,real,word_order,1,1,الباب,الباب,الطبيب فتح
@@ -535,17 +535,17 @@ doc151.txt,cosmetic,letter_forms,1,1,أغلق,اغلق,الخباز
 doc152.txt,real,word,1,1,المدرس,كتب,
 doc152.txt,cosmetic,digit_script,1,1,20438,٢٠٤٣٨,الطلب عند العميل مساء
 doc153.txt,real,number,1,1,70878,71764,العقد في المدرسة اليوم
-doc153.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,المحاسب سلم العقد في
+doc153.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,المحاسب سلم العقد في
 doc154.txt,real,word,1,1,المدرس,الطبيب,
 doc154.txt,cosmetic,digit_script,1,1,10143,١٠١٤٣,الطلب في المكتب صباحا
 doc155.txt,cosmetic,diacritics,1,1,الملف,الًملفَّ,المدرس فتح
 doc155.txt,cosmetic,diacritics,1,1,العميل,العمَّيٌلُ,المدرس فتح الملف عند
 doc155.txt,cosmetic,digit_script,1,1,26799,٢٦٧٩٩,الملف عند العميل مساء
 doc156.txt,real,missing,1,1,وقع,,المدرس
+doc157.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الطبيب فتح العقد في
 doc157.txt,cosmetic,diacritics,1,1,العقد,العقدٍ,الطبيب فتح
-doc157.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الطبيب فتح العقد في
 doc157.txt,cosmetic,digit_script,1,1,82062,٨٢٠٦٢,العقد في المستشفى غدا
-doc158.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المدرس راجع الباب في
+doc158.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المدرس راجع الباب في
 doc159.txt,real,extra,1,1,,هنُاًك,الطبيب قرأ
 doc159.txt,cosmetic,tatweel,1,1,الكتاب,الـكتاب,الطبيب قرأ
 doc159.txt,cosmetic,tatweel,1,1,في,فيـ,قرأ الكتاب في الورشة
@@ -565,7 +565,7 @@ doc161.txt,cosmetic,punctuation_style,1,1,;,؛,في المدرسة مساء 9711
 doc162.txt,real,word,1,1,الخباز,الـكتاب,
 doc162.txt,cosmetic,punctuation_style,1,1,",",،,عند العميل مساء 47444
 doc163.txt,real,missing,1,1,غدا,,فتح الملف في المستشفى
-doc163.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الطبيب فتح الملف في
+doc163.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الطبيب فتح الملف في
 doc163.txt,cosmetic,punctuation_style,1,1,",",،,في المستشفى غدا 94821
 doc164.txt,cosmetic,diacritics,1,1,الكتاب,الَّكتاب,الرسام كتب
 doc164.txt,cosmetic,tatweel,1,1,الرسام,الـرسام,
@@ -590,15 +590,15 @@ doc169.txt,cosmetic,digit_script,1,1,69638,٦٩٦٣٨,التقرير في الم
 doc170.txt,real,number,1,1,28452,28813,في المستشفى بعد العصر
 doc170.txt,cosmetic,diacritics,1,1,العصر,اَّلعصٍر,الباب في المستشفى بعد
 doc170.txt,cosmetic,letter_forms,1,1,قرأ,قرا,الكاتب
+doc171.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,السائق قرأ التقرير في
 doc171.txt,cosmetic,diacritics,1,1,صباحا,صٌباحا,قرأ التقرير في المستشفى
-doc171.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,السائق قرأ التقرير في
 doc171.txt,cosmetic,digit_script,1,1,53219,٥٣٢١٩,التقرير في المستشفى صباحا
 doc172.txt,cosmetic,diacritics,1,1,المدرس,المدُرس,
 doc172.txt,cosmetic,number_grouping,1,1,55111,"55,111",في المدرسة قبل الظهر
 doc172.txt,cosmetic,punctuation_style,1,1,;,؛,المدرسة قبل الظهر 55111
 doc173.txt,real,extra,1,1,,اليوم,الكتاب في المستشفى اليوم
+doc173.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الكاتب فتح الكتاب في
 doc173.txt,cosmetic,tatweel,1,1,الكاتب,الـكاتب,
-doc173.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الكاتب فتح الكتاب في
 doc173.txt,cosmetic,digit_script,1,1,32359,٣٢٣٥٩,الكتاب في المستشفى اليوم
 doc174.txt,cosmetic,letter_forms,1,1,أغلق,اغلق,الرسام
 doc174.txt,cosmetic,digit_script,1,1,65621,٦٥٦٢١,الطلب في المستشفى صباحا
@@ -616,8 +616,8 @@ doc178.txt,real,extra,1,1,,فعلا,قرأ الحساب في المكتب
 doc178.txt,cosmetic,digit_script,1,1,92359,٩٢٣٥٩,في المكتب قبل الظهر
 doc178.txt,cosmetic,punctuation_style,1,1,;,؛,المكتب قبل الظهر 92359
 doc179.txt,real,number,1,1,46733,"47,226",في الورشة في الموعد
+doc179.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الخباز قرأ الكتاب في
 doc179.txt,cosmetic,diacritics,1,1,الخباز,اٍلخبٌازً,
-doc179.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الخباز قرأ الكتاب في
 doc180.txt,real,extra,1,1,,فعّلا,وقع العقد في الورشة
 doc180.txt,cosmetic,letter_forms,1,1,الأسبوع,الاسبوع,وقع العقد في الورشة
 doc180.txt,cosmetic,digit_script,1,1,71024,٧١٠٢٤,في الورشة الأسبوع الماضي
@@ -631,9 +631,9 @@ doc181.txt,cosmetic,punctuation_style,1,1,?,؟,في المدرسة غدا 31461
 doc182.txt,cosmetic,diacritics,1,1,فتح,فتَّح,الرسام
 doc182.txt,cosmetic,diacritics,1,1,الخطاب,الخًطِاب,الرسام فتح
 doc182.txt,cosmetic,diacritics,1,1,صباحا,صبُاحِا,فتح الخطاب في المكتب
+doc183.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الرسام فتح الباب في
 doc183.txt,cosmetic,tatweel,1,1,الرسام,الـرسام,
 doc183.txt,cosmetic,tatweel,1,1,الباب,الـباب,الرسام فتح
-doc183.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الرسام فتح الباب في
 doc183.txt,cosmetic,punctuation_style,1,1,?,؟,في المدرسة اليوم 86629
 doc184.txt,real,word,1,1,صباحا,أَّغلق,أغلق الكتاب في المستشفى
 doc184.txt,cosmetic,diacritics,1,1,الكتاب,اّلِكًتاْب,الخباز أغلق
@@ -652,7 +652,7 @@ doc186.txt,real,number,1,1,4235,٥٠٩٣,الطلب في المخبز اليوم
 doc186.txt,cosmetic,diacritics,1,1,قرأ,قرأٍ,الخباز
 doc186.txt,cosmetic,diacritics,1,1,اليوم,اُلٍيوم,قرأ الطلب في المخبز
 doc186.txt,cosmetic,punctuation_style,1,1,;,؛,في المخبز اليوم 4235
-doc187.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الكاتب سلم الكتاب في
+doc187.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الكاتب سلم الكتاب في
 doc187.txt,cosmetic,number_grouping,1,1,10235,"10,235",الكتاب في الورشة اليوم
 doc187.txt,cosmetic,punctuation_style,1,1,;,؛,في الورشة اليوم 10235
 doc188.txt,real,extra,1,1,,هناك,المهندس
@@ -684,8 +684,8 @@ doc198.txt,cosmetic,diacritics,1,1,الملف,الّملٍف,الكاتب قرأ
 doc198.txt,cosmetic,letter_forms,1,1,قرأ,قرا,الكاتب
 doc198.txt,cosmetic,punctuation_style,1,1,;,؛,في المستشفى مساء 8627
 doc199.txt,real,word_order,1,1,الكتاب,الكتاب,السائق فتح
+doc199.txt,review,ambiguous_letters,1,1,الورشة,الورشه,السائق فتح الكتاب في
 doc199.txt,cosmetic,diacritics,1,1,فتح,فتحْ,السائق
-doc199.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,السائق فتح الكتاب في
 doc199.txt,cosmetic,punctuation_style,1,1,?,؟,الورشة في الموعد 94415
 doc200.txt,real,missing,1,1,الكتاب,,الكاتب فتح
 doc200.txt,cosmetic,diacritics,1,1,الكاتب,اْلكاتب,
@@ -693,8 +693,8 @@ doc200.txt,cosmetic,tatweel,1,1,في,فيـ,الكاتب فتح الكتاب
 doc200.txt,cosmetic,punctuation_style,1,1,?,؟,في المخبز صباحا 55729
 doc201.txt,real,number,1,1,54047,"54,382",عند العميل قبل الظهر
 doc201.txt,cosmetic,diacritics,1,1,وقع,وقعْ,الطبيب
+doc202.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المهندس كتب الخطاب في
 doc202.txt,cosmetic,diacritics,1,1,الخطاب,اُلخطَّاٌب,المهندس كتب
-doc202.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المهندس كتب الخطاب في
 doc203.txt,cosmetic,diacritics,1,1,بعد,بعْد,أغلق الملف في المخبز
 doc203.txt,cosmetic,tatweel,1,1,المحاسب,الـمحاسب,
 doc203.txt,cosmetic,tatweel,1,1,الملف,الـملف,المحاسب أغلق
@@ -704,9 +704,9 @@ doc204.txt,cosmetic,diacritics,1,1,المستشفى,المسٌتشفى,المح�
 doc204.txt,cosmetic,tatweel,1,1,الباب,الـباب,المحاسب فتح
 doc204.txt,cosmetic,punctuation_style,1,1,",",،,في المستشفى غدا 21204
 doc205.txt,real,number,1,1,90060,90284,الكتاب في الورشة غدا
+doc205.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الخباز راجع الكتاب في
 doc205.txt,cosmetic,diacritics,1,1,الخباز,اٌلخباز,
 doc205.txt,cosmetic,diacritics,1,1,غدا,غداً,راجع الكتاب في الورشة
-doc205.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الخباز راجع الكتاب في
 doc205.txt,cosmetic,punctuation_style,1,1,",",،,في الورشة غدا 90060
 doc206.txt,real,number,1,1,60581,60822,الباب في المخبز غدا
 doc206.txt,cosmetic,diacritics,1,1,في,فيّ,المهندس وقع الباب
@@ -735,9 +735,9 @@ doc212.txt,cosmetic,diacritics,1,1,الظهر,الظهِر,الطلب في ال�
 doc212.txt,cosmetic,tatweel,1,1,السائق,الـسائق,
 doc212.txt,cosmetic,punctuation_style,1,1,;,؛,المخبز قبل الظهر 38292
 doc213.txt,real,word_order,1,1,الطلب,الطلب,الرسام قرأ
+doc213.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الرسام قرأ الطلب في
 doc213.txt,cosmetic,diacritics,1,1,الرسام,الٌرسّامْ,
 doc213.txt,cosmetic,diacritics,1,1,قرأ,قرْأً,الرسام
-doc213.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الرسام قرأ الطلب في
 doc213.txt,cosmetic,digit_script,1,1,25043,٢٥٠٤٣,في الورشة الأسبوع الماضي
 doc214.txt,real,missing,1,1,في المستشفى,,المدرس أرسل التقرير
 doc214.txt,cosmetic,digit_script,1,1,81235,٨١٢٣٥,التقرير في المستشفى اليوم
@@ -748,11 +748,11 @@ doc216.txt,cosmetic,diacritics,1,1,الطلب,اّلطُلب,الخباز سلم
 doc216.txt,cosmetic,tatweel,1,1,الأسبوع,الـأسبوع,سلم الطلب في المكتب
 doc216.txt,cosmetic,number_grouping,1,1,74393,"74,393",في المكتب الأسبوع الماضي
 doc216.txt,cosmetic,punctuation_style,1,1,?,؟,المكتب الأسبوع الماضي 74393
-doc217.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المحاسب فتح الطلب في
+doc217.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المحاسب فتح الطلب في
 doc217.txt,cosmetic,digit_script,1,1,36032,٣٦٠٣٢,في المستشفى بعد العصر
+doc218.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الرسام وقع الملف في
 doc218.txt,cosmetic,diacritics,1,1,الرسام,اٌلرسام,
 doc218.txt,cosmetic,diacritics,1,1,وقع,وٍقع,الرسام
-doc218.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الرسام وقع الملف في
 doc218.txt,cosmetic,digit_script,1,1,43350,٤٣٣٥٠,الملف في المدرسة غدا
 doc218.txt,cosmetic,punctuation_style,1,1,?,؟,في المدرسة غدا 43350
 doc219.txt,cosmetic,diacritics,1,1,المدرس,الُمدرّس,
@@ -780,8 +780,8 @@ doc224.txt,cosmetic,diacritics,1,1,المخبز,المُخبز,المدرس أغ
 doc224.txt,cosmetic,tatweel,1,1,أغلق,أغـلق,المدرس
 doc224.txt,cosmetic,punctuation_style,1,1,",",،,في المخبز غدا 82150
 doc225.txt,real,word,1,1,راجع,الـحساب,السائق
+doc225.txt,review,ambiguous_letters,1,1,الورشة,الورشه,السائق راجع الملف في
 doc225.txt,cosmetic,tatweel,1,1,السائق,الـسائق,
-doc225.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,السائق راجع الملف في
 doc226.txt,cosmetic,diacritics,1,1,سلم,سلّم,السائق
 doc226.txt,cosmetic,diacritics,1,1,الملف,اٌلملفً,السائق سلم
 doc226.txt,cosmetic,digit_script,1,1,45206,٤٥٢٠٦,الملف في المستشفى صباحا
@@ -798,9 +798,9 @@ doc229.txt,cosmetic,diacritics,1,1,في,فِيٍ,الكاتب كتب الخطا�
 doc229.txt,cosmetic,diacritics,1,1,الورشة,اٌلورشًة,الكاتب كتب الخطاب في
 doc229.txt,cosmetic,diacritics,1,1,صباحا,صباحُاَّ,كتب الخطاب في الورشة
 doc229.txt,cosmetic,digit_script,1,1,1334,١٣٣٤,الخطاب في الورشة صباحا
+doc230.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الكاتب سلم الطلب في
 doc230.txt,cosmetic,diacritics,1,1,صباحا,صباحاٌ,سلم الطلب في المدرسة
 doc230.txt,cosmetic,tatweel,1,1,الطلب,الـطلب,الكاتب سلم
-doc230.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الكاتب سلم الطلب في
 doc230.txt,cosmetic,digit_script,1,1,11959,١١٩٥٩,الطلب في المدرسة صباحا
 doc230.txt,cosmetic,punctuation_style,1,1,;,؛,في المدرسة صباحا 11959
 doc231.txt,cosmetic,number_grouping,1,1,66376,"66,376",العقد عند العميل غدا
@@ -819,18 +819,18 @@ doc236.txt,cosmetic,diacritics,1,1,المكتب,المكتٍب,السائق فت
 doc236.txt,cosmetic,diacritics,1,1,صباحا,صبٍاحًا,فتح التقرير في المكتب
 doc236.txt,cosmetic,digit_script,1,1,83492,٨٣٤٩٢,التقرير في المكتب صباحا
 doc236.txt,cosmetic,punctuation_style,1,1,?,؟,في المكتب صباحا 83492
+doc237.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,المهندس قرأ الباب في
 doc237.txt,cosmetic,diacritics,1,1,المهندس,المهندٌس,
 doc237.txt,cosmetic,diacritics,1,1,في,فيّ,قرأ الباب في المدرسة
 doc237.txt,cosmetic,diacritics,1,1,الموعد,المٍوعد,الباب في المدرسة في
 doc237.txt,cosmetic,letter_forms,1,1,قرأ,قرا,المهندس
-doc237.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,المهندس قرأ الباب في
 doc237.txt,cosmetic,punctuation_style,1,1,;,؛,المدرسة في الموعد 30601
 doc238.txt,real,extra,1,1,,جدا,المدرس سلم الخطاب
 doc238.txt,cosmetic,diacritics,1,1,عند,عٌند,المدرس سلم الخطاب
 doc238.txt,cosmetic,tatweel,1,1,المدرس,الـمدرس,
 doc238.txt,cosmetic,digit_script,1,1,55737,٥٥٧٣٧,الخطاب عند العميل مساء
 doc238.txt,cosmetic,punctuation_style,1,1,",",،,عند العميل مساء 55737
-doc239.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,الكاتب كتب العقد في
+doc239.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,الكاتب كتب العقد في
 doc239.txt,cosmetic,punctuation_style,1,1,",",،,في المستشفى مساء 10936
 doc240.txt,real,word_order,1,1,الخطاب,الخِطاب,المهندس كتب
 doc240.txt,cosmetic,diacritics,1,1,المهندس,الُمهنٌدس,
@@ -882,7 +882,7 @@ doc254.txt,cosmetic,diacritics,1,1,راجع,راَّجع,الرسام
 doc254.txt,cosmetic,diacritics,1,1,العميل,الٌعميل,الرسام راجع الطلب عند
 doc254.txt,cosmetic,digit_script,1,1,79666,٧٩٦٦٦,عند العميل بعد العصر
 doc255.txt,real,number,1,1,55351,"55,833",العقد في المستشفى غدا
-doc255.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المحاسب قرأ العقد في
+doc255.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المحاسب قرأ العقد في
 doc255.txt,cosmetic,punctuation_style,1,1,;,؛,في المستشفى غدا 55351
 doc256.txt,real,extra,1,1,,اليُومٌ,المدرس راجع التقرير
 doc256.txt,cosmetic,diacritics,1,1,المدرس,الًمدرس,
@@ -964,14 +964,14 @@ doc280.txt,cosmetic,tatweel,1,1,الخباز,الـخباز,
 doc280.txt,cosmetic,digit_script,1,1,16848,١٦٨٤٨,الكتاب في المستشفى مساء
 doc280.txt,cosmetic,punctuation_style,1,1,",",،,في المستشفى مساء 16848
 doc281.txt,real,missing,1,1,سلم,,المحاسب
-doc281.txt,cosmetic,letter_forms,1,1,المستشفى,المستشفي,المحاسب سلم الحساب في
+doc281.txt,review,ambiguous_letters,1,1,المستشفى,المستشفي,المحاسب سلم الحساب في
 doc281.txt,cosmetic,digit_script,1,1,91890,٩١٨٩٠,الحساب في المستشفى غدا
 doc281.txt,cosmetic,punctuation_style,1,1,",",،,في المستشفى غدا 91890
 doc282.txt,cosmetic,diacritics,1,1,المهندس,المهنِدس,
 doc282.txt,cosmetic,diacritics,1,1,المكتب,المكتبً,المهندس راجع الملف في
 doc282.txt,cosmetic,number_grouping,1,1,16605,"16,605",الملف في المكتب غدا
+doc283.txt,review,ambiguous_letters,1,1,الورشة,الورشه,المدرس وقع التقرير في
 doc283.txt,cosmetic,diacritics,1,1,مساء,مّسِاٌء,وقع التقرير في الورشة
-doc283.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,المدرس وقع التقرير في
 doc283.txt,cosmetic,number_grouping,1,1,34390,"34,390",التقرير في الورشة مساء
 doc284.txt,cosmetic,diacritics,1,1,المحاسب,المٌحُاسٍب,
 doc284.txt,cosmetic,diacritics,1,1,الموعد,الِموعد,التقرير في المخبز في
@@ -980,13 +980,13 @@ doc285.txt,real,word_order,1,1,الطلب,الطلب,الطبيب راجع
 doc285.txt,cosmetic,diacritics,1,1,الطبيب,الطبيَّب,
 doc285.txt,cosmetic,tatweel,1,1,مساء,مسـاء,راجع الطلب في المخبز
 doc285.txt,cosmetic,number_grouping,1,1,40329,"40,329",الطلب في المخبز مساء
+doc286.txt,review,ambiguous_letters,1,1,المدرسة,المدرسه,الخباز أغلق الحساب في
 doc286.txt,cosmetic,letter_forms,1,1,أغلق,اغلق,الخباز
-doc286.txt,cosmetic,letter_forms,1,1,المدرسة,المدرسه,الخباز أغلق الحساب في
 doc286.txt,cosmetic,digit_script,1,1,20203,٢٠٢٠٣,في المدرسة قبل الظهر
 doc286.txt,cosmetic,punctuation_style,1,1,;,؛,المدرسة قبل الظهر 20203
+doc287.txt,review,ambiguous_letters,1,1,الورشة,الورشه,الرسام فتح الخطاب في
 doc287.txt,cosmetic,diacritics,1,1,الرسام,الُرساٌم,
 doc287.txt,cosmetic,diacritics,1,1,الخطاب,الخطاّب,الرسام فتح
-doc287.txt,cosmetic,letter_forms,1,1,الورشة,الورشه,الرسام فتح الخطاب في
 doc287.txt,cosmetic,punctuation_style,1,1,",",،,الورشة بعد العصر 39242
 doc288.txt,cosmetic,diacritics,1,1,المدرس,اَّلمدْرس,
 doc288.txt,cosmetic,diacritics,1,1,الظهر,الّظهر,الباب في الورشة قبل

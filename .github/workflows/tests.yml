@@ -2,12 +2,9 @@ name: tests
 on:
   push:
   pull_request:
-permissions:
-  contents: read
-
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
@@ -22,4 +19,4 @@ jobs:
           python examples/make_sample.py
           python examples/before_after.py > /tmp/ba.md
           diff /tmp/ba.md examples/output/before_after.md || true
-          git diff --exit-code --ignore-cr-at-eol examples/output
+          git diff --exit-code sample examples/output

@@ -17,8 +17,8 @@ python3 arabdiff.py compare --a-dir originals --b-dir copies --out report      #
 python3 arabdiff.py compare --csv pairs.csv --a-col original --b-col copy --id-col id --out report   # .csv or .xlsx
 ```
 
-Options: `--strict letter_forms,diacritics` treats those cosmetic kinds as real. `--fail-on-real` exits 1 when a real
-difference exists (for scripts). `--raw` turns off the apostrophe guard on formula-like cells in report.csv.
+Options: `--strict letter_forms,diacritics` treats those kinds as real. `--fail-on-real` exits 1 when a real
+difference, an item to review, or a skipped pair exists (for scripts). `--raw` turns off the apostrophe guard on formula-like cells in report.csv.
 Output: `report.csv`, `report.html` (right-to-left, escaped), `summary.md`. Your files are never changed.
 
 ## Measured on invented data
@@ -36,8 +36,11 @@ It is not a measure on real proofreading work.
 
 ## Limits
 
-- Words are matched after normalising. A real error that only changes a cosmetic feature (for example a hamza that
-  changes the meaning of a word) is reported as cosmetic. Use `--strict letter_forms` if that matters to you.
+- Words are matched after normalising. Differences in hamza or alef shape, diacritics, tatweel, digits and case are
+  cosmetic. Letters that can change a word (ي/ى as in علي/على, ه/ة as in مدرسة/مدرسه) are shown as `review`, not cosmetic: look at them.
+  A hamza that changes a meaning is still cosmetic; use `--strict letter_forms` if that matters to you.
+- For .xlsx the first tab is found through the workbook's own tab list; if that cannot be resolved the file is refused. A formula cell with no saved result (file never calculated in Excel) is read as blank and a warning says how many.
+- Pairs are matched in a worker process with a time limit. If the system does not allow worker processes (for example no POSIX semaphores), matching runs in the main process with a SIGALRM time budget at the same deadline; on platforms without SIGALRM (Windows) any pair that is not identical and is over 100,000,000 words-A-times-words-B is skipped instead, since there is no portable in-process timer.
 - A word moved more than 6 words away shows as missing plus extra, not word order.
 - Texts over 60,000 words, 20 MB per .txt, 5,000 pairs per run are refused with a clear message. Split them.
 - Very repetitive text: any token repeated more than 8 times in the copy is treated as background when matching,
@@ -69,7 +72,3 @@ It is not a measure on real proofreading work.
 to commit SHAs.
 
 MIT licence.
-
-## Sample data
-
-The invented sample corpus (about 300 original/copy pairs with known truth) is not committed. Run `python3 examples/make_sample.py` to generate it into `sample/`. The seed is fixed, so the result is the same every time. CI generates it before the before/after check.
