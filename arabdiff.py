@@ -11,11 +11,11 @@ extra word, word order, punctuation) or cosmetic (diacritics, tatweel, hamza/ale
 number grouping, punctuation style, Latin case). Writes report.csv, report.html and summary.md. It never changes
 your files.
 """
-import argparse, bisect, contextlib, csv, html, io, multiprocessing, os, queue, re, sys, time, zipfile
+import argparse, bisect, contextlib, csv, html, io, multiprocessing, os, queue, re, sys, time, zipfile, zlib
 import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 
-__version__ = "0.1.5"
+__version__ = "0.1.7"
 AR = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
@@ -144,7 +144,7 @@ def iter_xlsx(path):
     except UserError:
         raise
     except (ET.ParseError, ValueError, KeyError, IndexError, TypeError, AttributeError,
-            zipfile.BadZipFile, NotImplementedError, RuntimeError, OSError) as e:
+            zipfile.BadZipFile, NotImplementedError, RuntimeError, OSError, zlib.error, EOFError) as e:
         raise UserError(f"{clip(path)}: damaged or unsupported .xlsx ({type(e).__name__}: {clip(e)})")
 
 
@@ -255,12 +255,38 @@ def safe_cell(v):
     return v
 
 
+def _open_out(path, encoding="utf-8", newline=None):
+    """Open an output file for writing. Refuses a symlink or a file with other hard links (it could be
+    one of your input files), and never follows a symlink."""
+    try:
+        st = os.lstat(path)
+    except FileNotFoundError:
+        st = None
+    if st is not None:
+        import stat
+        if stat.S_ISLNK(st.st_mode):
+            raise UserError(f"{clip(path)}: a symlink already exists there; refusing to write through it")
+        if st.st_nlink > 1:
+            raise UserError(f"{clip(path)}: is a hard link to another file; choose a different --out folder")
+    flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    try:
+        fd = os.open(path, flags, 0o666)
+    except OSError as e:
+        raise UserError(f"{clip(path)}: cannot write ({clip(e)})")
+    return os.fdopen(fd, "w", newline=newline, encoding=encoding)
+
+
 def write_csv(path, header, rows):
-    with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=header, extrasaction="ignore")
-        w.writeheader()
-        for r in rows:
-            w.writerow({k: (safe_cell(v) if SAFE_CELLS else v) for k, v in r.items()})
+    try:
+        with _open_out(path, "utf-8-sig", "") as f:
+            w = csv.DictWriter(f, fieldnames=header, extrasaction="ignore")
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: (safe_cell(v) if SAFE_CELLS else v) for k, v in r.items()})
+    except csv.Error as e:
+        raise UserError(f"{clip(path)}: could not write CSV ({clip(e)})")
 
 
 
@@ -586,6 +612,30 @@ def pairs_from_args(a):
     raise UserError("give --a and --b, or --a-dir and --b-dir, or --csv with --a-col and --b-col")
 
 
+def _input_paths(a):
+    paths = [x for x in (a.a, a.b, a.csv) if x]
+    for d in (a.a_dir, a.b_dir):
+        if d and os.path.isdir(d):
+            paths.extend(os.path.join(d, f) for f in os.listdir(d))
+    return paths
+
+
+def check_outputs(a, outputs):
+    """Refuse before anything is written if any output file is one of the input files (same path,
+    or the same file through a link). All checks come first so nothing is half written."""
+    inputs = _input_paths(a)
+    for out in outputs:
+        for inp in inputs:
+            same = os.path.normcase(os.path.realpath(out)) == os.path.normcase(os.path.realpath(inp))
+            if not same and os.path.exists(out) and os.path.exists(inp):
+                try:
+                    same = os.path.samefile(out, inp)
+                except OSError:
+                    same = False
+            if same:
+                raise UserError(f"{clip(out)} is one of your input files; choose a different --out folder so nothing is overwritten")
+
+
 def do_compare(a):
     pairs, unpaired = pairs_from_args(a)
     if not pairs:
@@ -594,6 +644,7 @@ def do_compare(a):
     for k in strict:
         if k not in COSMETIC:
             raise UserError(f'--strict: unknown kind "{clip(k, 40)}". Cosmetic kinds: {", ".join(COSMETIC)}')
+    check_outputs(a, [os.path.join(a.out, n) for n in ("report.csv", "summary.md", "report.html")])
     os.makedirs(a.out, exist_ok=True)
     results, rows_out, truncated, skipped, stopped = [], [], False, [], False
     run_start = time.monotonic()
@@ -650,7 +701,7 @@ def do_compare(a):
     if inv:
         lines += ["", f"{inv} invisible direction or zero-width characters were ignored in the texts."]
     lines += ["", "A = original, B = copy. Line numbers are the lines where the word starts. Your files are not changed.", ""]
-    with open(os.path.join(a.out, "summary.md"), "w", encoding="utf-8") as f:
+    with _open_out(os.path.join(a.out, "summary.md")) as f:
         f.write("\n".join(lines))
     write_html(os.path.join(a.out, "report.html"), results, tot_real, tot_cos, skipped)
     print(f"{len(results)} pairs compared ({len(skipped)} skipped as too complex): {tot_real} real differences, "
@@ -690,7 +741,7 @@ def write_html(path, results, tot_real, tot_cos, skipped=()):
         for name in skipped:
             parts.append(f"<tr><td class=t>{e(name)}</tr>")
         parts.append("</table>")
-    with open(path, "w", encoding="utf-8") as f:
+    with _open_out(path) as f:
         f.write("".join(parts))
 
 
