@@ -1,0 +1,2582 @@
+{
+ "doc000.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc001.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc002.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc003.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc004.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc005.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc006.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc007.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc008.txt": {
+  "real": [],
+  "cosmetic": [
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc009.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc010.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc011.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc012.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc013.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc014.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc015.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc016.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc017.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc018.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc019.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc020.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc021.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc022.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc023.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms"
+  ]
+ },
+ "doc024.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc025.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc026.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc027.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc028.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc029.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc030.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc031.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc032.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc033.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc034.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc035.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc036.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc037.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc038.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc039.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc040.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc041.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc042.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": []
+ },
+ "doc043.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms"
+  ]
+ },
+ "doc044.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc045.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc046.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc047.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc048.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc049.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc050.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc051.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc052.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc053.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc054.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc055.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc056.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc057.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc058.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc059.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc060.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc061.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc062.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc063.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc064.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc065.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc066.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc067.txt": {
+  "real": [],
+  "cosmetic": [
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc068.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc069.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc070.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc071.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc072.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc073.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc074.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc075.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc076.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc077.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc078.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc079.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc080.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc081.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc082.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc083.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc084.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc085.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc086.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc087.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc088.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc089.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc090.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc091.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc092.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc093.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc094.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc095.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc096.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc097.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc098.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc099.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc100.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc101.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc102.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc103.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc104.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc105.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc106.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc107.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc108.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc109.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc110.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc111.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc112.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc113.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc114.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc115.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc116.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc117.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc118.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc119.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc120.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc121.txt": {
+  "real": [],
+  "cosmetic": [
+   "punctuation_style"
+  ]
+ },
+ "doc122.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc123.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc124.txt": {
+  "real": [],
+  "cosmetic": [
+   "punctuation_style"
+  ]
+ },
+ "doc125.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc126.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc127.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc128.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc129.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc130.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc131.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc132.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc133.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc134.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc135.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc136.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc137.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc138.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc139.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc140.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "punctuation_style"
+  ]
+ },
+ "doc141.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc142.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc143.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc144.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc145.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc146.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc147.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc148.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc149.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc150.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc151.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc152.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc153.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc154.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc155.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc156.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": []
+ },
+ "doc157.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc158.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc159.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc160.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc161.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc162.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc163.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc164.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc165.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc166.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc167.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc168.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc169.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc170.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms"
+  ]
+ },
+ "doc171.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc172.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc173.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc174.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc175.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc176.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc177.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc178.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc179.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc180.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc181.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc182.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc183.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc184.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc185.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc186.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc187.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc188.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc189.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc190.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc191.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc192.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc193.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc194.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc195.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc196.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc197.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc198.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc199.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc200.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc201.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc202.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms"
+  ]
+ },
+ "doc203.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc204.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc205.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc206.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc207.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc208.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc209.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc210.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": []
+ },
+ "doc211.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc212.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc213.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc214.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc215.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc216.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc217.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc218.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc219.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc220.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc221.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc222.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "tatweel"
+  ]
+ },
+ "doc223.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc224.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc225.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc226.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc227.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc228.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc229.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc230.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc231.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc232.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms"
+  ]
+ },
+ "doc233.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": []
+ },
+ "doc234.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc235.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc236.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc237.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc238.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc239.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc240.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc241.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc242.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc243.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc244.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc245.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc246.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc247.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc248.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc249.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc250.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc251.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc252.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc253.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc254.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc255.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc256.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc257.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc258.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc259.txt": {
+  "real": [],
+  "cosmetic": [
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc260.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "letter_forms"
+  ]
+ },
+ "doc261.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc262.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc263.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc264.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc265.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc266.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc267.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "tatweel"
+  ]
+ },
+ "doc268.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc269.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "number_grouping"
+  ]
+ },
+ "doc270.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc271.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc272.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc273.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics"
+  ]
+ },
+ "doc274.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc275.txt": {
+  "real": [],
+  "cosmetic": []
+ },
+ "doc276.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "tatweel"
+  ]
+ },
+ "doc277.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc278.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc279.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc280.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc281.txt": {
+  "real": [
+   "missing"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc282.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping"
+  ]
+ },
+ "doc283.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "number_grouping"
+  ]
+ },
+ "doc284.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc285.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc286.txt": {
+  "real": [],
+  "cosmetic": [
+   "digit_script",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc287.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "letter_forms",
+   "punctuation_style"
+  ]
+ },
+ "doc288.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "digit_script"
+  ]
+ },
+ "doc289.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "letter_forms",
+   "tatweel"
+  ]
+ },
+ "doc290.txt": {
+  "real": [],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc291.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc292.txt": {
+  "real": [],
+  "cosmetic": [
+   "number_grouping",
+   "tatweel"
+  ]
+ },
+ "doc293.txt": {
+  "real": [
+   "word_order"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ },
+ "doc294.txt": {
+  "real": [
+   "extra"
+  ],
+  "cosmetic": [
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc295.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script"
+  ]
+ },
+ "doc296.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "number_grouping",
+   "punctuation_style"
+  ]
+ },
+ "doc297.txt": {
+  "real": [
+   "word"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "punctuation_style"
+  ]
+ },
+ "doc298.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "digit_script",
+   "punctuation_style"
+  ]
+ },
+ "doc299.txt": {
+  "real": [
+   "number"
+  ],
+  "cosmetic": [
+   "diacritics",
+   "digit_script",
+   "punctuation_style",
+   "tatweel"
+  ]
+ }
+}
